@@ -45,7 +45,8 @@ jobs:
       - name: assert version matches pin
         run: |
           set -euo pipefail
-          got="$(aspect --version | awk '{print $NF}')"
+          # The launcher's own version is the first line; later lines name the CLI.
+          got="$(aspect --version | awk 'NR == 1 { print $NF }')"
           want="2026.38.30"
           if [ "$got" != "$want" ]; then
             echo "::error::expected aspect --version to report $want, got $got"
